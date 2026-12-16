@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robot-world-models"
+version = "0.1.0"
+description = "Synthetic quadrotor world-model experiments in MuJoCo."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "mujoco>=3.3,<4",
+  "numpy>=1.26,<3",
+  "torch>=2.5,<3",
+]
+
+[dependency-groups]
+dev = [
+  "pyright[nodejs]>=1.1.390,<2",
+  "pytest>=9.0.3,<10",
+  "ruff>=0.9,<1",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robot_world_models"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# CPU-only PyTorch wheels; CUDA is not required.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

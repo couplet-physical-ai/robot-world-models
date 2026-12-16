@@ -1,0 +1,5 @@
+Copyright 2026 Exowatt, Inc.
+
+This fresh export contains only original quadrotor simulation and world-model code. It does not include the source repository's Go2 experiments, people-motion code, internal-derived synthetic map fixture, measured or previously generated results, images, pretrained policies, model weights, robot models, vendor assets, or internal integration documentation.
+
+The runtime and development dependencies are resolved from public package indexes and are not bundled: MuJoCo (Apache-2.0), NumPy (BSD-3-Clause), PyTorch (BSD-3-Clause), Matplotlib (PSF license), pytest (MIT), Ruff (MIT), and Pyright (MIT). Their own licenses and notices apply when obtained separately.

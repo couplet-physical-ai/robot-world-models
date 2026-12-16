@@ -1,0 +1,26 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.pyright/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build and experiment output
+build/
+dist/
+*.egg-info/
+runs/
+results/
+*.npz
+*.pt
+*.log
+
+# Tool caches
+.cache/
+__uv_cache__/
